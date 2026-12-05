@@ -1,5 +1,7 @@
 Sons de teclado mecânico para Linux, Windows e macOS.
 
+> **O Clack agora se chama Thonkytype.** Na primeira abertura, suas preferências e o "abrir ao entrar" do Clack passam sozinhos para o nome novo. No Windows, desinstale o Clack antigo pelo *Configurações › Apps* depois de instalar o Thonkytype. No Linux, rode `~/.local/share/clack/uninstall.sh` antes do `./install.sh` novo.
+
 ### Qual arquivo baixar
 
 | Sistema | Arquivo |
