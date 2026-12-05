@@ -1,8 +1,8 @@
 """Liga/desliga a abertura do app desktop junto com o login do usuário.
 
-- Windows: valor "Clack" em HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run
-- macOS: LaunchAgent em ~/Library/LaunchAgents/dev.renan.clack.plist
-- Linux: ~/.config/autostart/dev.renan.clack.desktop (só para o app Qt; no Linux o
+- Windows: valor "Thonkytype" em HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run
+- macOS: LaunchAgent em ~/Library/LaunchAgents/dev.renan.thonkytype.plist
+- Linux: ~/.config/autostart/dev.renan.thonkytype.desktop (só para o app Qt; no Linux o
   normal é o daemon pelo systemd)
 """
 
@@ -13,9 +13,12 @@ import subprocess
 import sys
 from pathlib import Path
 
-NAME = "Clack"
-LABEL = "dev.renan.clack"
+NAME = "Thonkytype"
+LABEL = "dev.renan.thonkytype"
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
+# Nomes da época do Clack (até a 1.1.0): set_enabled apaga essas entradas antigas.
+LEGACY_NAME = "Clack"
+LEGACY_LABEL = "dev.renan.clack"
 
 
 def launch_command() -> list[str]:
@@ -38,13 +41,50 @@ def desktop_exec(cmd: list[str]) -> str:
     return " ".join(out)
 
 
-def _mac_plist_path(home: Path | None = None) -> Path:
-    return (home or Path.home()) / "Library" / "LaunchAgents" / f"{LABEL}.plist"
+def _mac_plist_path(home: Path | None = None, label: str | None = None) -> Path:
+    return (home or Path.home()) / "Library" / "LaunchAgents" / f"{label or LABEL}.plist"
 
 
-def _linux_desktop_path(home: Path | None = None) -> Path:
+def _linux_desktop_path(home: Path | None = None, label: str | None = None) -> Path:
     base = Path(os.environ.get("XDG_CONFIG_HOME") or (home or Path.home()) / ".config")
-    return base / "autostart" / f"{LABEL}.desktop"
+    return base / "autostart" / f"{label or LABEL}.desktop"
+
+
+def _remove_legacy():
+    if sys.platform == "win32":
+        import winreg
+        with contextlib.suppress(OSError), \
+                winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY, 0, winreg.KEY_SET_VALUE) as key:
+            winreg.DeleteValue(key, LEGACY_NAME)
+    elif sys.platform == "darwin":
+        _mac_plist_path(label=LEGACY_LABEL).unlink(missing_ok=True)
+    else:
+        _linux_desktop_path(label=LEGACY_LABEL).unlink(missing_ok=True)
+
+
+def _legacy_enabled() -> bool:
+    if sys.platform == "win32":
+        import winreg
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as key:
+                winreg.QueryValueEx(key, LEGACY_NAME)
+            return True
+        except OSError:
+            return False
+    if sys.platform == "darwin":
+        return _mac_plist_path(label=LEGACY_LABEL).exists()
+    return _linux_desktop_path(label=LEGACY_LABEL).exists()
+
+
+def migrate_legacy() -> bool:
+    """Quem ligou o autostart no Clack continua com ele ligado, agora no nome novo."""
+    try:
+        if not _legacy_enabled():
+            return False
+        set_enabled(True)  # apaga a entrada antiga e cria a nova
+    except OSError:
+        return False
+    return True
 
 
 def is_enabled() -> bool:
@@ -62,6 +102,7 @@ def is_enabled() -> bool:
 
 
 def set_enabled(on: bool):
+    _remove_legacy()
     cmd = launch_command()
     if sys.platform == "win32":
         import winreg
@@ -84,7 +125,7 @@ def set_enabled(on: bool):
         path = _linux_desktop_path()
         if on:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text("[Desktop Entry]\nType=Application\nName=Clack\n"
+            path.write_text("[Desktop Entry]\nType=Application\nName=Thonkytype\n"
                             f"Exec={desktop_exec(cmd)}\nX-GNOME-Autostart-enabled=true\n")
         else:
             path.unlink(missing_ok=True)

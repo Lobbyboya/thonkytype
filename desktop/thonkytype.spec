@@ -1,11 +1,11 @@
-# Receita do PyInstaller: gera dist/Clack (Windows/Linux) ou dist/Clack.app (macOS).
-# Uso: pyinstaller desktop/clack.spec --noconfirm
+# Receita do PyInstaller: gera dist/Thonkytype (Windows/Linux) ou dist/Thonkytype.app (macOS).
+# Uso: pyinstaller desktop/thonkytype.spec --noconfirm
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(SPECPATH).parent
-VERSION = re.search(r'__version__ = "(.+)"', (ROOT / "clack" / "__init__.py").read_text()).group(1)
+VERSION = re.search(r'__version__ = "(.+)"', (ROOT / "thonkytype" / "__init__.py").read_text()).group(1)
 
 datas = [
     (str(ROOT / "packs"), "packs"),
@@ -20,7 +20,7 @@ if sys.platform == "win32":
     hiddenimports += ["pynput.keyboard._win32", "pynput.mouse._win32", "pynput._util.win32"]
 
 a = Analysis(
-    [str(ROOT / "desktop" / "clack_desktop.py")],
+    [str(ROOT / "desktop" / "thonkytype_desktop.py")],
     pathex=[str(ROOT)],
     datas=datas,
     hiddenimports=hiddenimports,
@@ -32,22 +32,22 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name="Clack",
+    name="Thonkytype",
     console=False,
     icon=ICON_PATH,
     upx=False,
 )
-coll = COLLECT(exe, a.binaries, a.datas, name="Clack", upx=False)
+coll = COLLECT(exe, a.binaries, a.datas, name="Thonkytype", upx=False)
 
 if sys.platform == "darwin":
     app = BUNDLE(
         coll,
-        name="Clack.app",
+        name="Thonkytype.app",
         icon=ICON_PATH,
-        bundle_identifier="dev.renan.clack",
+        bundle_identifier="dev.renan.thonkytype",
         version=VERSION,
         info_plist={
-            "CFBundleDisplayName": "Clack",
+            "CFBundleDisplayName": "Thonkytype",
             "CFBundleShortVersionString": VERSION,
             "CFBundleVersion": VERSION,
             "LSApplicationCategoryType": "public.app-category.utilities",

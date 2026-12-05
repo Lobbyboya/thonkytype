@@ -1,4 +1,4 @@
-"""Configuração do clack (ligado, pacote, volume), num JSON por usuário."""
+"""Configuração do thonkytype (ligado, pacote, volume), num JSON por usuário."""
 
 import json
 import os
@@ -8,13 +8,36 @@ from pathlib import Path
 DEFAULTS = {"enabled": True, "pack": "tactile-brown", "volume": 60}
 
 
-def config_dir() -> Path:
+def _config_dir(name: str) -> Path:
     if sys.platform == "win32":
         base = Path(os.environ.get("APPDATA") or Path.home() / "AppData" / "Roaming")
-        return base / "Clack"
+        return base / name.capitalize()
     if sys.platform == "darwin":
-        return Path.home() / "Library" / "Application Support" / "Clack"
-    return Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "clack"
+        return Path.home() / "Library" / "Application Support" / name.capitalize()
+    return Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / name
+
+
+def config_dir() -> Path:
+    return _config_dir("thonkytype")
+
+
+def legacy_config_dir() -> Path:
+    """Pasta da época em que o app se chamava Clack (até a 1.1.0)."""
+    return _config_dir("clack")
+
+
+def migrate_legacy(new: Path | None = None, old: Path | None = None) -> bool:
+    """Traz o config.json do Clack para a pasta nova, se ainda não houver um."""
+    new = new or config_path()
+    old = old or legacy_config_dir() / "config.json"
+    if new.exists() or not old.is_file():
+        return False
+    try:
+        new.parent.mkdir(parents=True, exist_ok=True)
+        new.write_bytes(old.read_bytes())
+    except OSError:
+        return False
+    return True
 
 
 def config_path() -> Path:
@@ -22,6 +45,8 @@ def config_path() -> Path:
 
 
 def load(path: Path | None = None) -> dict:
+    if path is None:
+        migrate_legacy()
     path = path or config_path()
     try:
         data = json.loads(path.read_text(encoding="utf-8"))

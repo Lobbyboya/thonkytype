@@ -11,8 +11,8 @@ pytest.importorskip("evdev")
 
 from evdev import ecodes  # noqa: E402
 
-from clack import linux_input  # noqa: E402
-from clack.linux_input import IN_ATTRIB, IN_CREATE, IN_DELETE, DirWatch, LinuxListener  # noqa: E402
+from thonkytype import linux_input  # noqa: E402
+from thonkytype.linux_input import IN_ATTRIB, IN_CREATE, IN_DELETE, DirWatch, LinuxListener  # noqa: E402
 
 Ev = namedtuple("Ev", "type code value")
 

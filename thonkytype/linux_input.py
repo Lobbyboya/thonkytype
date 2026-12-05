@@ -1,7 +1,7 @@
 """Teclados no Linux pelo evdev, sem acordar a CPU à toa.
 
 O kernel avisa pelo inotify quando um dispositivo aparece, some ou muda de
-permissão em /dev/input; só então o Clack olha os dispositivos. Parado, o laço
+permissão em /dev/input; só então o Thonkytype olha os dispositivos. Parado, o laço
 fica bloqueado no select() sem prazo: zero acordadas por segundo.
 """
 
@@ -132,7 +132,7 @@ class LinuxListener(BaseListener):
             sel.register(watch, selectors.EVENT_READ, "watch")
             timeout = None
         except OSError as exc:
-            print(f"clack: inotify indisponível ({exc}); procurando teclados a cada "
+            print(f"thonkytype: inotify indisponível ({exc}); procurando teclados a cada "
                   f"{self.FALLBACK_RESCAN_SECONDS:.0f} s", file=sys.stderr)
             watch, timeout = None, self.FALLBACK_RESCAN_SECONDS
         try:
@@ -181,7 +181,7 @@ class LinuxListener(BaseListener):
 
     def start(self):
         self._running = True
-        self._thread = threading.Thread(target=self._run, name="clack-evdev", daemon=True)
+        self._thread = threading.Thread(target=self._run, name="thonkytype-evdev", daemon=True)
         self._thread.start()
 
     def stop(self):

@@ -1,4 +1,4 @@
-; Instalador do Clack para Windows (Inno Setup 6).
+; Instalador do Thonkytype para Windows (Inno Setup 6).
 ; Compilar a partir da raiz do repositório, depois do PyInstaller:
 ;   ISCC.exe /DAppVersion=1.0.0 desktop\windows-installer.iss
 ; Instala só para o usuário atual (sem pedir administrador).
@@ -9,20 +9,20 @@
 
 [Setup]
 AppId={{8C1F3F5E-6C2B-4C51-9B7E-3D3A8E1C1A11}
-AppName=Clack
+AppName=Thonkytype
 AppVersion={#AppVersion}
 AppPublisher=Renan Leitão
-AppPublisherURL=https://github.com/Lobbyboya/clack
-AppSupportURL=https://github.com/Lobbyboya/clack/issues
-DefaultDirName={autopf}\Clack
+AppPublisherURL=https://github.com/Lobbyboya/thonkytype
+AppSupportURL=https://github.com/Lobbyboya/thonkytype/issues
+DefaultDirName={autopf}\Thonkytype
 DisableProgramGroupPage=yes
 DisableDirPage=auto
 PrivilegesRequired=lowest
 OutputDir=..\dist
-OutputBaseFilename=Clack-{#AppVersion}-windows-x64-setup
+OutputBaseFilename=Thonkytype-{#AppVersion}-windows-x64-setup
 SetupIconFile=..\assets\icon.ico
-UninstallDisplayIcon={app}\Clack.exe
-UninstallDisplayName=Clack
+UninstallDisplayIcon={app}\Thonkytype.exe
+UninstallDisplayName=Thonkytype
 LicenseFile=..\LICENSE
 Compression=lzma2/max
 SolidCompression=yes
@@ -39,19 +39,19 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "..\dist\Clack\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\dist\Thonkytype\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\Clack"; Filename: "{app}\Clack.exe"
-Name: "{autodesktop}\Clack"; Filename: "{app}\Clack.exe"; Tasks: desktopicon
+Name: "{autoprograms}\Thonkytype"; Filename: "{app}\Thonkytype.exe"
+Name: "{autodesktop}\Thonkytype"; Filename: "{app}\Thonkytype.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\Clack.exe"; Description: "{cm:LaunchProgram,Clack}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Thonkytype.exe"; Description: "{cm:LaunchProgram,Thonkytype}"; Flags: nowait postinstall skipifsilent
 
 [UninstallRun]
-; Fecha o Clack (ele fica na bandeja) antes de apagar os arquivos.
-Filename: "{sys}\taskkill.exe"; Parameters: "/F /IM Clack.exe"; Flags: runhidden; RunOnceId: "FecharClack"
+; Fecha o Thonkytype (ele fica na bandeja) antes de apagar os arquivos.
+Filename: "{sys}\taskkill.exe"; Parameters: "/F /IM Thonkytype.exe"; Flags: runhidden; RunOnceId: "FecharThonkytype"
 
 [Registry]
 ; Se o usuário ligou "Iniciar com o sistema", a desinstalação desfaz isso.
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "Clack"; Flags: uninsdeletevalue dontcreatekey
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "Thonkytype"; Flags: uninsdeletevalue dontcreatekey

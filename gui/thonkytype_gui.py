@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Clack Control: painel GTK4/libadwaita para o daemon do clack (visual glass)."""
+"""Thonkytype Control: painel GTK4/libadwaita para o daemon do thonkytype (visual glass)."""
 
 import json
 import os
@@ -13,16 +13,16 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
-APP_ID = "dev.renan.ClackControl"
+APP_ID = "dev.renan.ThonkytypeControl"
 ROOT = Path(__file__).resolve().parent.parent
 PACKS_DIR = ROOT / "packs"
 RUNTIME = Path(os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"))
-SOCKET_PATH = RUNTIME / "clack.sock"
-SERVICE = "clack.service"
+SOCKET_PATH = RUNTIME / "thonkytype.sock"
+SERVICE = "thonkytype.service"
 POLL_MS = 2000
 
 CSS = """
-window.clack { background-color: transparent; }
+window.thonkytype { background-color: transparent; }
 
 .aurora {
   background-color: alpha(#0e0c1e, 0.90);
@@ -166,8 +166,8 @@ def card(title: str | None = None) -> tuple[Gtk.Box, Gtk.Box]:
 
 class Window(Adw.ApplicationWindow):
     def __init__(self, app):
-        super().__init__(application=app, title="Clack", default_width=500, default_height=820)
-        self.add_css_class("clack")
+        super().__init__(application=app, title="Thonkytype", default_width=500, default_height=820)
+        self.add_css_class("thonkytype")
         self.packs = load_packs()
         self.updating = False          # evita reenviar ao daemon o que veio dele
         self.volume_timer = 0
@@ -177,7 +177,7 @@ class Window(Adw.ApplicationWindow):
         view = Adw.ToolbarView()
         view.add_css_class("aurora")
         header = Adw.HeaderBar()
-        header.set_title_widget(label("Clack", "tile-title", xalign=0.5))
+        header.set_title_widget(label("Thonkytype", "tile-title", xalign=0.5))
         view.add_top_bar(header)
         self.toasts.set_child(view)
         self.set_content(self.toasts)
@@ -284,7 +284,7 @@ class Window(Adw.ApplicationWindow):
         auto = Gtk.Box(spacing=10)
         txt = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True)
         txt.append(label("Iniciar com a sessão"))
-        txt.append(label("Abre o clack sozinho ao entrar no GNOME", "tile-desc"))
+        txt.append(label("Abre o thonkytype sozinho ao entrar no GNOME", "tile-desc"))
         self.autostart = Gtk.Switch(valign=Gtk.Align.CENTER)
         self.autostart.connect("notify::active", self.on_autostart)
         auto.append(txt)

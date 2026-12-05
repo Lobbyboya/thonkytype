@@ -3,8 +3,8 @@ import sys
 
 import pytest
 
-from clack import listeners
-from clack.keymap import KEY, LLKHF_EXTENDED
+from thonkytype import listeners
+from thonkytype.keymap import KEY, LLKHF_EXTENDED
 
 
 class Quiet(listeners.BaseListener):
@@ -67,16 +67,16 @@ def test_mac_event_logic():
     ]
 
 
-@pytest.mark.skipif(sys.platform != "win32" or os.environ.get("CLACK_SELFTEST_INJECT") != "1",
+@pytest.mark.skipif(sys.platform != "win32" or os.environ.get("THONKYTYPE_SELFTEST_INJECT") != "1",
                     reason="só no Windows do CI (injeta teclas de verdade)")
 def test_windows_real_hook():
-    from clack.selftest import check_windows_hook
+    from thonkytype.selftest import check_windows_hook
     assert "eventos corretos" in check_windows_hook()
 
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="só no macOS")
 def test_mac_real_quartz_events():
-    from clack.selftest import check_mac_tap
+    from thonkytype.selftest import check_mac_tap
     assert check_mac_tap().startswith("tap ok")
 
 

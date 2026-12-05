@@ -1,4 +1,4 @@
-# Configuração das ferramentas de desenvolvimento. A versão do app fica em clack/__init__.py.
+# Configuração das ferramentas de desenvolvimento. A versão do app fica em thonkytype/__init__.py.
 
 [tool.ruff]
 line-length = 120
@@ -10,6 +10,6 @@ select = ["E", "F", "W", "B", "UP", "SIM", "I"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 filterwarnings = [
-    # Vem de dentro do sounddevice 0.5.6 (ver requirements-*.txt), não do Clack.
+    # Vem de dentro do sounddevice 0.5.6 (ver requirements-*.txt), não do Thonkytype.
     "ignore:Setting the shape on a NumPy array:DeprecationWarning",
 ]

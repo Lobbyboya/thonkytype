@@ -1,9 +1,10 @@
-"""Clack para Windows e macOS: janela Qt com visual glass + ícone na bandeja.
+"""Thonkytype para Windows e macOS: janela Qt com visual glass + ícone na bandeja.
 
 O motor (teclado + som) roda no mesmo processo. Fechar a janela só a esconde: o
-Clack continua tocando e fica na bandeja (Windows) ou na barra de menus (macOS).
+Thonkytype continua tocando e fica na bandeja (Windows) ou na barra de menus (macOS).
 """
 
+import contextlib
 import math
 import sys
 from pathlib import Path
@@ -44,8 +45,8 @@ from . import autostart, listeners
 from .engine import Engine
 from .packs import PACKS_DIR
 
-APP_NAME = "Clack"
-SERVER_NAME = "dev.renan.clack.desktop"
+APP_NAME = "Thonkytype"
+SERVER_NAME = "dev.renan.thonkytype.desktop"
 VIOLET = QColor("#7c5cff")
 CYAN = QColor("#00c6ff")
 TEXT = QColor("#f1effa")
@@ -543,7 +544,7 @@ class MainWindow(QWidget):
         self.perm_btn = QPushButton("Abrir Ajustes do Sistema")
         self.perm_btn.setObjectName("go")
         self.perm_btn.clicked.connect(open_privacy_settings)
-        self.relaunch_btn = QPushButton("Reabrir o Clack")
+        self.relaunch_btn = QPushButton("Reabrir o Thonkytype")
         self.relaunch_btn.clicked.connect(relaunch)
         for b in (self.perm_btn, self.relaunch_btn):
             b.setCursor(Qt.PointingHandCursor)
@@ -557,7 +558,7 @@ class MainWindow(QWidget):
         txt.setSpacing(2)
         txt.addWidget(label("Iniciar com o sistema"))
         where = "Windows" if sys.platform == "win32" else "macOS" if sys.platform == "darwin" else "sistema"
-        txt.addWidget(label(f"Abre o Clack escondido ao entrar no {where}", "desc"))
+        txt.addWidget(label(f"Abre o Thonkytype escondido ao entrar no {where}", "desc"))
         self.autostart = ToggleSwitch()
         self.autostart.setChecked(safe_autostart_enabled())
         self.autostart.toggled.connect(self.on_autostart)
@@ -566,11 +567,11 @@ class MainWindow(QWidget):
         lay.addLayout(auto)
 
         place = "na barra de menus" if sys.platform == "darwin" else "na bandeja, perto do relógio"
-        hint = label(f"Fechar a janela não desliga o Clack: ele continua {place}.", "desc")
+        hint = label(f"Fechar a janela não desliga o Thonkytype: ele continua {place}.", "desc")
         hint.setWordWrap(True)
         lay.addWidget(hint)
         quit_row = QHBoxLayout()
-        quit_btn = QPushButton("Sair do Clack")
+        quit_btn = QPushButton("Sair do Thonkytype")
         quit_btn.setObjectName("danger")
         quit_btn.setCursor(Qt.PointingHandCursor)
         quit_btn.clicked.connect(self.quit_app)
@@ -613,7 +614,7 @@ class MainWindow(QWidget):
             self.status_label.setText("Sem permissão para ouvir o teclado")
             if sys.platform == "darwin":
                 perm = True
-                warn = ("Ative o Clack em Ajustes do Sistema › Privacidade e Segurança › "
+                warn = ("Ative o Thonkytype em Ajustes do Sistema › Privacidade e Segurança › "
                         "Monitoramento de Entrada e depois reabra o app.")
             else:
                 warn = lst.detail if lst else ""
@@ -691,7 +692,7 @@ class MainWindow(QWidget):
         self.hide()
         if not self._told_about_tray:
             self._told_about_tray = True
-            self.tray.showMessage(APP_NAME, "O Clack continua tocando aqui. Clique no ícone para abrir.",
+            self.tray.showMessage(APP_NAME, "O Thonkytype continua tocando aqui. Clique no ícone para abrir.",
                                   QIcon(str(resource("assets/icon.png"))), 4000)
 
 
@@ -701,7 +702,7 @@ class Tray(QSystemTrayIcon):
         self.window = window
         self.setToolTip(APP_NAME)
         menu = QMenu()
-        open_act = QAction("Abrir o Clack", menu)
+        open_act = QAction("Abrir o Thonkytype", menu)
         open_act.triggered.connect(window.show_window)
         self.toggle_act = QAction("Som ligado", menu, checkable=True)
         self.toggle_act.toggled.connect(self.on_toggle)
@@ -748,7 +749,7 @@ def open_privacy_settings():
 
 
 def app_bundle() -> Path | None:
-    """Caminho do Clack.app quando rodando empacotado no macOS."""
+    """Caminho do Thonkytype.app quando rodando empacotado no macOS."""
     exe = Path(sys.executable).resolve()
     for parent in exe.parents:
         if parent.suffix == ".app":
@@ -779,7 +780,7 @@ def setup_app(argv) -> QApplication:
     app = QApplication(argv)
     app.setApplicationName(APP_NAME)
     app.setApplicationDisplayName(APP_NAME)
-    app.setOrganizationName("Clack")
+    app.setOrganizationName("Thonkytype")
     app.setStyle("Fusion")
     # Barra de título escura no Windows 11 e janela escura no macOS (Qt 6.8+).
     app.styleHints().setColorScheme(Qt.ColorScheme.Dark)
@@ -794,13 +795,13 @@ def main(argv=None) -> int:
     if "--selftest" in argv:
         from .selftest import run
         i = argv.index("--selftest")
-        out = argv[i + 1] if i + 1 < len(argv) else "clack-selftest.json"
+        out = argv[i + 1] if i + 1 < len(argv) else "thonkytype-selftest.json"
         return run(out)
 
     hidden = "--hidden" in argv
     app = setup_app(argv)
 
-    # Uma instância só: se já tem um Clack aberto, pede para ele mostrar a janela.
+    # Uma instância só: se já tem um Thonkytype aberto, pede para ele mostrar a janela.
     sock = QLocalSocket()
     sock.connectToServer(SERVER_NAME)
     if sock.waitForConnected(300):
@@ -812,6 +813,8 @@ def main(argv=None) -> int:
     server = QLocalServer()
     server.listen(SERVER_NAME)
 
+    with contextlib.suppress(Exception):
+        autostart.migrate_legacy()  # antes da janela ler o estado do autostart
     engine = Engine()
     engine.start()
     window = MainWindow(engine)

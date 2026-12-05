@@ -96,4 +96,4 @@ class Engine:
         try:
             config.save(self.cfg, self.cfg_path)
         except OSError as exc:
-            print(f"clack: não consegui salvar a configuração: {exc}", file=sys.stderr)
+            print(f"thonkytype: não consegui salvar a configuração: {exc}", file=sys.stderr)

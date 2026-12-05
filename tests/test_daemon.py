@@ -6,7 +6,7 @@ pytest.importorskip("evdev")
 @pytest.fixture
 def daemon(tmp_path, monkeypatch):
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
-    from clack import daemon as mod
+    from thonkytype import daemon as mod
 
     class FakeMixer:
         volume = 0.6
@@ -16,7 +16,7 @@ def daemon(tmp_path, monkeypatch):
 
 
 def test_commands(daemon, tmp_path):
-    from clack import config
+    from thonkytype import config
     assert daemon.handle({"action": "status"})["ok"]
     assert daemon.handle({"action": "off"})["enabled"] is False
     assert daemon.handle({"action": "toggle"})["enabled"] is True
@@ -25,5 +25,5 @@ def test_commands(daemon, tmp_path):
     assert daemon.handle({"action": "pack", "value": "topre"})["pack"] == "topre"
     assert daemon.handle({"action": "pack", "value": "nada"})["ok"] is False
     assert daemon.handle({"action": "xyz"})["ok"] is False
-    saved = config.load(tmp_path / "clack" / "config.json")
+    saved = config.load(tmp_path / "thonkytype" / "config.json")
     assert saved == {"enabled": True, "pack": "topre", "volume": 100}

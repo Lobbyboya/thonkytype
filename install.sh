@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Instala o Clack no Linux (daemon + painel GTK) para o usuário atual, sem sudo.
-#   ./install.sh               instala em ~/.local/share/clack e liga o serviço
+# Instala o Thonkytype no Linux (daemon + painel GTK) para o usuário atual, sem sudo.
+#   ./install.sh               instala em ~/.local/share/thonkytype e liga o serviço
 #   ./install.sh --no-service  instala sem mexer no systemd
 set -euo pipefail
 
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DEST="${CLACK_HOME:-$HOME/.local/share/clack}"
+DEST="${THONKYTYPE_HOME:-$HOME/.local/share/thonkytype}"
 BIN_DIR="$HOME/.local/bin"
 APPS_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
 UNIT_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
@@ -26,7 +26,7 @@ hint_pkg() {  # sugere o comando de instalação da distro
 # --- requisitos ---------------------------------------------------------------------
 command -v python3 >/dev/null || die "python3 não encontrado. $(hint_pkg python python3 python3)"
 python3 -c 'import sys; sys.exit(sys.version_info < (3, 11))' \
-    || die "o Clack precisa do Python 3.11 ou mais novo."
+    || die "o Thonkytype precisa do Python 3.11 ou mais novo."
 python3 -c 'import venv, ensurepip' 2>/dev/null \
     || die "falta o módulo venv do Python. $(hint_pkg python python3-venv python3)"
 
@@ -34,13 +34,13 @@ python3 -c 'import venv, ensurepip' 2>/dev/null \
 if [[ "$SRC" != "$DEST" ]]; then
     say "Copiando para $DEST"
     mkdir -p "$DEST"
-    for item in clack packs gui bin assets clack.service requirements-linux.txt \
+    for item in thonkytype packs gui bin assets thonkytype.service requirements-linux.txt \
                 install.sh uninstall.sh LICENSE SOUNDS-LICENSES.md README.md; do
         rm -rf "${DEST:?}/$item"
         cp -r "$SRC/$item" "$DEST/"
     done
 fi
-chmod +x "$DEST/bin/clack" "$DEST/gui/clack_gui.py" "$DEST/install.sh" "$DEST/uninstall.sh"
+chmod +x "$DEST/bin/thonkytype" "$DEST/gui/thonkytype_gui.py" "$DEST/install.sh" "$DEST/uninstall.sh"
 
 # --- ambiente Python ------------------------------------------------------------------
 # --system-site-packages: aproveita o python-evdev da distro, que já vem compilado.
@@ -58,24 +58,24 @@ Depois rode ./install.sh de novo."
 if ! "$PY" -c 'import sounddevice' 2>/dev/null; then
     die "falta a biblioteca PortAudio. $(hint_pkg portaudio libportaudio2 portaudio)"
 fi
-(cd "$DEST" && "$PY" -c 'import clack.daemon') || die "a instalação ficou incompleta (clack.daemon não importa)."
+(cd "$DEST" && "$PY" -c 'import thonkytype.daemon') || die "a instalação ficou incompleta (thonkytype.daemon não importa)."
 
 # --- comando, atalho e serviço --------------------------------------------------------
 mkdir -p "$BIN_DIR" "$APPS_DIR"
-ln -sfn "$DEST/bin/clack" "$BIN_DIR/clack"
-say "Comando 'clack' em $BIN_DIR/clack"
+ln -sfn "$DEST/bin/thonkytype" "$BIN_DIR/thonkytype"
+say "Comando 'thonkytype' em $BIN_DIR/thonkytype"
 
-cat > "$APPS_DIR/dev.renan.ClackControl.desktop" <<DESKTOP
+cat > "$APPS_DIR/dev.renan.ThonkytypeControl.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
-Name=Clack
+Name=Thonkytype
 Comment=Controle dos sons de teclado mecânico
-Exec=/usr/bin/env python3 "$DEST/gui/clack_gui.py"
+Exec=/usr/bin/env python3 "$DEST/gui/thonkytype_gui.py"
 Icon=$DEST/assets/icon.png
 Terminal=false
 Categories=Utility;
 Keywords=teclado;som;keyboard;sound;
-StartupWMClass=dev.renan.ClackControl
+StartupWMClass=dev.renan.ThonkytypeControl
 DESKTOP
 if command -v update-desktop-database >/dev/null; then
     update-desktop-database "$APPS_DIR" 2>/dev/null || true
@@ -86,16 +86,16 @@ fi
 
 if [[ $WITH_SERVICE == 1 ]]; then
     mkdir -p "$UNIT_DIR"
-    sed "s|%h/clack-linux|$DEST|" "$DEST/clack.service" > "$UNIT_DIR/clack.service"
+    sed "s|%h/thonkytype|$DEST|" "$DEST/thonkytype.service" > "$UNIT_DIR/thonkytype.service"
     systemctl --user daemon-reload
-    systemctl --user enable --now clack.service
-    systemctl --user restart clack.service
-    say "Serviço clack ligado (systemctl --user status clack)"
+    systemctl --user enable --now thonkytype.service
+    systemctl --user restart thonkytype.service
+    say "Serviço thonkytype ligado (systemctl --user status thonkytype)"
 fi
 
 if ! id -nG | tr ' ' '\n' | grep -qx input; then
-    warn "seu usuário não está no grupo 'input', então o Clack não consegue ler o teclado. Rode:
+    warn "seu usuário não está no grupo 'input', então o Thonkytype não consegue ler o teclado. Rode:
     sudo usermod -aG input \$USER
 e saia e entre de novo na sessão."
 fi
-say "Pronto! Abra o 'Clack' no menu de aplicativos ou use: clack status"
+say "Pronto! Abra o 'Thonkytype' no menu de aplicativos ou use: thonkytype status"

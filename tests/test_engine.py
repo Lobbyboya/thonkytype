@@ -1,8 +1,8 @@
 import pytest
 
-from clack import config, listeners
-from clack.engine import Engine
-from clack.keymap import KEY
+from thonkytype import config, listeners
+from thonkytype.engine import Engine
+from thonkytype.keymap import KEY
 
 
 class FakeMixer:
@@ -82,13 +82,13 @@ def test_unknown_pack_in_config_falls_back(tmp_path):
 
 
 def test_audio_failure_is_reported_not_raised(tmp_path, monkeypatch):
-    import clack.audio
+    import thonkytype.audio
 
     class BrokenMixer:
         def __init__(self):
             raise OSError("sem placa de som")
 
-    monkeypatch.setattr(clack.audio, "Mixer", BrokenMixer)
+    monkeypatch.setattr(thonkytype.audio, "Mixer", BrokenMixer)
     eng = Engine(cfg_path=tmp_path / "c.json", listener_factory=IdleListener)
     eng.start()
     assert eng.audio_error == "sem placa de som"

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from clack.packs import PACKS_DIR, RATE, Pack, list_packs
+from thonkytype.packs import PACKS_DIR, RATE, Pack, list_packs
 
 ROOT = Path(__file__).resolve().parent.parent
 ALL = list_packs()

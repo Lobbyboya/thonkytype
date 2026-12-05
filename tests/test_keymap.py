@@ -1,7 +1,7 @@
 import pytest
 
-from clack import keymap
-from clack.keymap import KEY, LLKHF_EXTENDED, mac_to_evdev, win_to_evdev
+from thonkytype import keymap
+from thonkytype.keymap import KEY, LLKHF_EXTENDED, mac_to_evdev, win_to_evdev
 
 
 def test_key_codes_match_evdev():

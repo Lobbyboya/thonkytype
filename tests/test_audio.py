@@ -6,8 +6,8 @@ import pytest
 
 sd = pytest.importorskip("sounddevice")
 
-from clack import audio  # noqa: E402
-from clack.packs import RATE  # noqa: E402
+from thonkytype import audio  # noqa: E402
+from thonkytype.packs import RATE  # noqa: E402
 
 
 class FakeStream:

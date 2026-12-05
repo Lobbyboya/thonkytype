@@ -1,7 +1,7 @@
 import json
 import sys
 
-from clack import config
+from thonkytype import config
 
 
 def test_missing_file_gives_defaults(tmp_path):
@@ -35,8 +35,24 @@ def test_save_and_load_roundtrip(tmp_path):
 def test_platform_dir():
     d = config.config_dir()
     if sys.platform == "win32":
-        assert d.name == "Clack"
+        assert d.name == "Thonkytype"
     elif sys.platform == "darwin":
-        assert d.parts[-2:] == ("Application Support", "Clack")
+        assert d.parts[-2:] == ("Application Support", "Thonkytype")
     else:
-        assert d.name == "clack"
+        assert d.name == "thonkytype"
+
+
+def test_migra_config_do_clack(tmp_path):
+    old = tmp_path / "clack" / "config.json"
+    new = tmp_path / "thonkytype" / "config.json"
+    old.parent.mkdir()
+    old.write_text('{"volume": 33}')
+    assert config.migrate_legacy(new, old)
+    assert config.load(new)["volume"] == 33
+    old.write_text('{"volume": 99}')
+    assert not config.migrate_legacy(new, old)  # nunca sobrescreve a config nova
+    assert config.load(new)["volume"] == 33
+
+
+def test_sem_config_antiga_nao_migra(tmp_path):
+    assert not config.migrate_legacy(tmp_path / "n" / "config.json", tmp_path / "o" / "config.json")

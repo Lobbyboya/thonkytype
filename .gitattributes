@@ -1,4 +1,4 @@
 *.sh text eol=lf
-bin/clack text eol=lf
+bin/thonkytype text eol=lf
 *.wav binary
 *.png binary

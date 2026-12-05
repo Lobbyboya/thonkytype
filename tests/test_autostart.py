@@ -2,7 +2,7 @@ import sys
 
 import pytest
 
-from clack import autostart
+from thonkytype import autostart
 
 
 def test_desktop_exec_quoting():
@@ -23,7 +23,7 @@ def test_linux_toggle(tmp_path, monkeypatch):
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
     assert not autostart.is_enabled()
     autostart.set_enabled(True)
-    text = (tmp_path / "autostart" / "dev.renan.clack.desktop").read_text()
+    text = (tmp_path / "autostart" / "dev.renan.thonkytype.desktop").read_text()
     assert "--hidden" in text
     assert autostart.is_enabled()
     autostart.set_enabled(False)
@@ -35,7 +35,7 @@ def test_mac_toggle(tmp_path, monkeypatch):
     import plistlib
     monkeypatch.setattr(autostart.Path, "home", lambda: tmp_path)
     autostart.set_enabled(True)
-    data = plistlib.loads((tmp_path / "Library/LaunchAgents/dev.renan.clack.plist").read_bytes())
+    data = plistlib.loads((tmp_path / "Library/LaunchAgents/dev.renan.thonkytype.plist").read_bytes())
     assert data["RunAtLoad"] is True and data["ProgramArguments"][-1] == "--hidden"
     assert autostart.is_enabled()
     autostart.set_enabled(False)
@@ -45,13 +45,25 @@ def test_mac_toggle(tmp_path, monkeypatch):
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows")
 def test_windows_toggle(monkeypatch):
     import winreg
-    monkeypatch.setattr(autostart, "NAME", "ClackTesteAutomatico")
+    monkeypatch.setattr(autostart, "NAME", "ThonkytypeTesteAutomatico")
     try:
         autostart.set_enabled(True)
         assert autostart.is_enabled()
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, autostart.RUN_KEY) as key:
-            value, _ = winreg.QueryValueEx(key, "ClackTesteAutomatico")
+            value, _ = winreg.QueryValueEx(key, "ThonkytypeTesteAutomatico")
         assert value.endswith("--hidden")
     finally:
         autostart.set_enabled(False)
     assert not autostart.is_enabled()
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="caminho .desktop do Linux")
+def test_migra_autostart_do_clack(tmp_path, monkeypatch):
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    old = tmp_path / "autostart" / "dev.renan.clack.desktop"
+    old.parent.mkdir()
+    old.write_text("[Desktop Entry]\n")
+    assert autostart.migrate_legacy()
+    assert not old.exists()
+    assert autostart.is_enabled()
+    assert not autostart.migrate_legacy()

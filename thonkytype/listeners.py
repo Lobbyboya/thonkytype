@@ -42,7 +42,7 @@ class BaseListener:
         try:
             self.callback(code, down)
         except Exception as exc:  # um erro no som nunca pode derrubar o gancho
-            print(f"clack: erro no callback: {exc}", file=sys.stderr)
+            print(f"thonkytype: erro no callback: {exc}", file=sys.stderr)
 
     def keyboards(self) -> list[str]:
         return []
@@ -69,7 +69,7 @@ class WindowsListener(BaseListener):
             try:
                 self.handle_event(msg, data.vkCode, data.scanCode, data.flags)
             except Exception as exc:
-                print(f"clack: erro no gancho: {exc}", file=sys.stderr)
+                print(f"thonkytype: erro no gancho: {exc}", file=sys.stderr)
             return False
 
         self._listener = keyboard.Listener(win32_event_filter=event_filter)
@@ -164,7 +164,7 @@ class MacListener(BaseListener):
             autorepeat = Q.CGEventGetIntegerValueField(event, Q.kCGKeyboardEventAutorepeat)
             self.handle_event(event_type, keycode, Q.CGEventGetFlags(event), bool(autorepeat))
         except Exception as exc:  # nunca deixar uma exceção escapar para o Quartz
-            print(f"clack: erro no tap: {exc}", file=sys.stderr)
+            print(f"thonkytype: erro no tap: {exc}", file=sys.stderr)
         return event
 
     def start(self):
@@ -189,7 +189,7 @@ class MacListener(BaseListener):
             ready.set()
             Q.CFRunLoopRun()
 
-        self._thread = threading.Thread(target=run, name="clack-mac-tap", daemon=True)
+        self._thread = threading.Thread(target=run, name="thonkytype-mac-tap", daemon=True)
         self._thread.start()
         ready.wait(5)
 

@@ -1,10 +1,10 @@
 [Unit]
-Description=Clack - sons de teclado mecânico
+Description=Thonkytype - sons de teclado mecânico
 After=pipewire.service pipewire-pulse.service
 Wants=pipewire-pulse.service
 
 [Service]
-ExecStart=%h/clack-linux/bin/clack daemon
+ExecStart=%h/thonkytype/bin/thonkytype daemon
 Restart=on-failure
 RestartSec=3
 

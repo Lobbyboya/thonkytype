@@ -1,10 +1,10 @@
-"""clack: sons de teclado mecânico para Linux (Wayland e X11)."""
+"""thonkytype: sons de teclado mecânico para Linux (Wayland e X11)."""
 
 import json
 import socket
 import sys
 
-USAGE = """uso: clack <comando>
+USAGE = """uso: thonkytype <comando>
   daemon            roda o serviço (normalmente pelo systemd)
   on | off | toggle liga, desliga ou alterna o som
   pack [nome]       troca o pacote de som (sem nome: lista os pacotes)
@@ -37,13 +37,13 @@ def main() -> int:
         print("\n".join(p for p in list_packs() if not p.startswith("_")))
         return 0
     if action == "volume" and value is None:
-        print("informe o volume: clack volume 0-100")
+        print("informe o volume: thonkytype volume 0-100")
         return 2
 
     try:
         reply = send({"action": action, "value": value})
     except (FileNotFoundError, ConnectionRefusedError):
-        print("o clack não está rodando. Inicie com: systemctl --user start clack")
+        print("o thonkytype não está rodando. Inicie com: systemctl --user start thonkytype")
         return 1
     if not reply.get("ok"):
         print(f"erro: {reply.get('error')}")

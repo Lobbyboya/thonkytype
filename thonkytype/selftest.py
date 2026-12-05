@@ -1,11 +1,11 @@
-"""Autoteste do app empacotado: `Clack --selftest saida.json`.
+"""Autoteste do app empacotado: `Thonkytype --selftest saida.json`.
 
 Roda no executável final (PyInstaller) para provar que nada ficou de fora do
 pacote: sons, PortAudio, backend de teclado da plataforma e a janela Qt. Grava
 um JSON com o resultado de cada verificação e uma captura da janela ao lado
 (saida.png). Sai com código 0 só se tudo passar.
 
-A injeção de teclas reais no Windows só acontece com CLACK_SELFTEST_INJECT=1
+A injeção de teclas reais no Windows só acontece com THONKYTYPE_SELFTEST_INJECT=1
 (usado no CI), para nunca digitar nada na máquina de alguém.
 """
 
@@ -108,7 +108,7 @@ def check_windows_hook() -> str:
     listener.start()
     try:
         time.sleep(0.5)  # o pynput instala o gancho logo depois de "pronto"
-        if os.environ.get("CLACK_SELFTEST_INJECT") != "1":
+        if os.environ.get("THONKYTYPE_SELFTEST_INJECT") != "1":
             return "gancho instalado (injeção de teclas desligada)"
         win_send_scancodes(WIN_KEYS)
         deadline = time.time() + 3

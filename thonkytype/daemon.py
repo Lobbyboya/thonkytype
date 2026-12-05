@@ -1,6 +1,6 @@
 """Daemon do Linux: lê os teclados pelo evdev (funciona no Wayland) e toca o som de cada tecla.
 
-O comando `clack` e o painel GTK conversam com ele por um socket Unix.
+O comando `thonkytype` e o painel GTK conversam com ele por um socket Unix.
 """
 
 import json
@@ -15,7 +15,7 @@ from .linux_input import LinuxListener
 from .packs import Pack, list_packs
 
 RUNTIME = Path(os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"))
-SOCKET_PATH = RUNTIME / "clack.sock"
+SOCKET_PATH = RUNTIME / "thonkytype.sock"
 
 
 def log(msg: str):
@@ -37,7 +37,7 @@ class Daemon:
         if sound:
             self.mixer.play(sound.pick())
 
-    # --- controle (comando clack) -----------------------------------------
+    # --- controle (comando thonkytype) -----------------------------------------
     def on_control(self, server: socket.socket):
         conn, _ = server.accept()
         with conn:
@@ -86,7 +86,7 @@ class Daemon:
             log("nenhum teclado legível: você está no grupo 'input'? "
                 "(depois do usermod é preciso sair e entrar na sessão)")
         self.mixer.start()
-        log(f"clack rodando, pacote {self.pack.title}, volume {self.cfg['volume']}")
+        log(f"thonkytype rodando, pacote {self.pack.title}, volume {self.cfg['volume']}")
         try:
             while True:
                 for _key, _ in sel.select():  # sem prazo: só acorda quando alguém fala com o daemon

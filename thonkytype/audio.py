@@ -2,7 +2,7 @@
 
 Economia de bateria (medida no Linux com PipeWire, digitação simulada):
 - Bloco de 512 amostras: metade do CPU do bloco de 128, com só ~3 ms a mais de atraso.
-- O fluxo de áudio se desliga após IDLE_SECONDS de silêncio. Parado, o Clack não
+- O fluxo de áudio se desliga após IDLE_SECONDS de silêncio. Parado, o Thonkytype não
   gasta CPU nenhum; a primeira tecla depois da pausa sai ~20 ms mais tarde.
 """
 
