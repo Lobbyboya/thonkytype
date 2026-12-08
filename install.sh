@@ -24,10 +24,15 @@ hint_pkg() {  # sugere o comando de instalação da distro
 }
 
 # --- requisitos ---------------------------------------------------------------------
-command -v python3 >/dev/null || die "python3 não encontrado. $(hint_pkg python python3 python3)"
-python3 -c 'import sys; sys.exit(sys.version_info < (3, 11))' \
-    || die "o Thonkytype precisa do Python 3.11 ou mais novo."
-python3 -c 'import venv, ensurepip' 2>/dev/null \
+# Prefere o Python do sistema: o python-evdev e o GTK da distro só existem para ele.
+# Gerenciadores como mise e pyenv colocam outro python3 na frente no PATH.
+SYS_PY="${THONKYTYPE_PYTHON:-/usr/bin/python3}"
+[[ -x "$SYS_PY" ]] || SYS_PY="$(command -v python3)" \
+    || die "python3 não encontrado. $(hint_pkg python python3 python3)"
+"$SYS_PY" -c 'import sys; sys.exit(sys.version_info < (3, 11))' \
+    || die "o Thonkytype precisa do Python 3.11 ou mais novo ($SYS_PY é mais antigo).
+Para usar outro: THONKYTYPE_PYTHON=/caminho/do/python3 ./install.sh"
+"$SYS_PY" -c 'import venv, ensurepip' 2>/dev/null \
     || die "falta o módulo venv do Python. $(hint_pkg python python3-venv python3)"
 
 # --- arquivos -------------------------------------------------------------------------
@@ -45,8 +50,11 @@ chmod +x "$DEST/bin/thonkytype" "$DEST/gui/thonkytype_gui.py" "$DEST/install.sh"
 # --- ambiente Python ------------------------------------------------------------------
 # --system-site-packages: aproveita o python-evdev da distro, que já vem compilado.
 say "Preparando o ambiente Python"
-if [[ ! -x "$DEST/.venv/bin/python" ]]; then
-    python3 -m venv --system-site-packages "$DEST/.venv"
+# Recria o ambiente se ele estiver quebrado ou tiver sido feito com outro Python.
+py_id() { "$1" -c 'import sys; print(sys.base_prefix, *sys.version_info[:2])' 2>/dev/null; }
+if [[ "$(py_id "$DEST/.venv/bin/python" || true)" != "$(py_id "$SYS_PY")" ]]; then
+    rm -rf "${DEST:?}/.venv"
+    "$SYS_PY" -m venv --system-site-packages "$DEST/.venv"
 fi
 PY="$DEST/.venv/bin/python"
 "$PY" -m pip install --quiet --disable-pip-version-check -r "$DEST/requirements-linux.txt" || die \
@@ -70,7 +78,7 @@ cat > "$APPS_DIR/dev.renan.ThonkytypeControl.desktop" <<DESKTOP
 Type=Application
 Name=Thonkytype
 Comment=Controle dos sons de teclado mecânico
-Exec=/usr/bin/env python3 "$DEST/gui/thonkytype_gui.py"
+Exec="$SYS_PY" "$DEST/gui/thonkytype_gui.py"
 Icon=$DEST/assets/icon.png
 Terminal=false
 Categories=Utility;
@@ -80,7 +88,7 @@ DESKTOP
 if command -v update-desktop-database >/dev/null; then
     update-desktop-database "$APPS_DIR" 2>/dev/null || true
 fi
-if ! /usr/bin/env python3 -c 'import gi; gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1")' 2>/dev/null; then
+if ! "$SYS_PY" -c 'import gi; gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1")' 2>/dev/null; then
     warn "o painel gráfico precisa de GTK4 + libadwaita para Python: $(hint_pkg 'python-gobject gtk4 libadwaita' 'python3-gi gir1.2-adw-1' 'python3-gobject libadwaita')"
 fi
 
