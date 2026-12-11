@@ -3,6 +3,7 @@
 O comando `thonkytype` e o painel GTK conversam com ele por um socket Unix.
 """
 
+import contextlib
 import json
 import os
 import selectors
@@ -55,11 +56,16 @@ class Daemon:
     def on_control(self, server: socket.socket):
         conn, _ = server.accept()
         with conn:
+            conn.settimeout(1.0)
             try:
-                reply = self.handle(json.loads(conn.recv(4096)))
+                raw = conn.recv(4096)
+                if not raw:
+                    return
+                reply = self.handle(json.loads(raw))
             except Exception as exc:  # resposta de erro para o cliente
                 reply = {"ok": False, "error": str(exc)}
-            conn.sendall(json.dumps(reply).encode())
+            with contextlib.suppress(OSError):
+                conn.sendall(json.dumps(reply).encode())
 
     def handle(self, cmd: dict) -> dict:
         action = cmd.get("action")

@@ -40,3 +40,20 @@ def test_commands(daemon, tmp_path):
     assert daemon.handle({"action": "xyz"})["ok"] is False
     saved = config.load(tmp_path / "thonkytype" / "config.json")
     assert saved == {"enabled": True, "pack": "topre", "volume": 100, "pitch": 2, "key_up": False}
+
+
+def test_control_client_timeout_does_not_hang(daemon):
+    import socket
+
+    s1, s2 = socket.socketpair()
+    try:
+        class FakeServer:
+            def accept(self):
+                return s1, None
+
+        # Cliente conecta mas nunca manda nada: on_control precisa dar timeout sem travar.
+        daemon.on_control(FakeServer())
+        reply = s2.recv(4096)
+        assert b'"ok": false' in reply
+    finally:
+        s2.close()

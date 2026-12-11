@@ -4,9 +4,14 @@ After=pipewire.service pipewire-pulse.service
 Wants=pipewire-pulse.service
 
 [Service]
+Environment=PIPEWIRE_NOJACK=1
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=OMP_NUM_THREADS=1
 ExecStart=%h/thonkytype/bin/thonkytype daemon
 Restart=on-failure
 RestartSec=3
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
 
 [Install]
 WantedBy=default.target

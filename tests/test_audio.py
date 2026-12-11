@@ -167,6 +167,14 @@ def test_other_systems_use_default_device(monkeypatch):
     assert audio.output_options() == {}
 
 
+def test_linux_disables_pipewire_jack():
+    import os
+    import sys
+
+    if sys.platform.startswith("linux"):
+        assert os.environ.get("PIPEWIRE_NOJACK") == "1"
+
+
 def test_falls_back_when_preferred_device_fails(monkeypatch):
     monkeypatch.setattr(audio, "output_options", lambda: {"device": 7})
     opened = []

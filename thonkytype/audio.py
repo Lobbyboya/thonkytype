@@ -6,12 +6,17 @@ Economia de bateria (medida no Linux com PipeWire, digitação simulada):
   gasta CPU nenhum; a primeira tecla depois da pausa sai ~20 ms mais tarde.
 """
 
+import os
 import random
 import sys
 import threading
 
 import numpy as np
-import sounddevice as sd
+
+if sys.platform.startswith("linux"):
+    os.environ.setdefault("PIPEWIRE_NOJACK", "1")
+
+import sounddevice as sd  # noqa: E402
 
 from .packs import RATE
 

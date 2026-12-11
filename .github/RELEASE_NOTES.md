@@ -1,10 +1,13 @@
 Sons de teclado mecânico para Linux, Windows e macOS.
 
-### Novidades da versão 1.3.0
+### Novidades da versão 1.3.1
+- **Economia real de bateria no Linux (PipeWire):** desativa o cliente JACK fantasma do PortAudio (`PIPEWIRE_NOJACK=1`), eliminando ~200+ acordadas/segundo da CPU enquanto o notebook está parado, além de reduzir threads ociosas do OpenBLAS.
+- **Mais segurança e estabilidade:** serviço systemd no Linux restrito a sockets Unix (`RestrictAddressFamilies=AF_UNIX` + `NoNewPrivileges=yes`), timeout no socket de controle do daemon para nunca travar com clientes parados e teto de versão nas dependências.
+
+### Destaques da série 1.3
 - **6 novos pacotes de som (17 no total):** Creamy Thock, Silent Night, Marimba Zen, Raindrop, Bubble Pop e Retro 8-bit.
-- **Interface renovada (Linux GTK4 e Windows/macOS Qt):** layout mais compacto, filtros por categoria, busca rápida, badges coloridos e descrições em português.
-- **Mais controle de áudio:** ajuste de **tom do som** (de mais grave/thock a mais agudo) e opção de ligar/desligar o **som ao soltar a tecla**.
-- **Teste interativo:** botão **Ouvir** também no Linux e mini teclas `T H O N K Y ␣ ↵` que acendem enquanto você digita (mantendo 0% de CPU parado).
+- **Interface renovada (Linux GTK4 e Windows/macOS Qt):** layout compacto, filtros por categoria, busca rápida, badges coloridos e descrições em português.
+- **Mais controle de áudio:** ajuste de **tom do som** (de mais grave/thock a mais agudo), toggle de **som ao soltar a tecla** e mini teclas `T H O N K Y ␣ ↵` interativas no campo de teste.
 
 ### Qual arquivo baixar
 
