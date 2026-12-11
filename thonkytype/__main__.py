@@ -9,6 +9,9 @@ USAGE = """uso: thonkytype <comando>
   on | off | toggle liga, desliga ou alterna o som
   pack [nome]       troca o pacote de som (sem nome: lista os pacotes)
   volume <0-100>    ajusta o volume
+  pitch <-6..6>     ajusta o tom (grave a agudo)
+  keyup <on|off>    liga ou desliga o som ao soltar a tecla
+  preview           toca uma prévia do pacote atual
   status            mostra o estado atual"""
 
 
@@ -39,6 +42,14 @@ def main() -> int:
     if action == "volume" and value is None:
         print("informe o volume: thonkytype volume 0-100")
         return 2
+    if action == "pitch" and value is None:
+        print("informe o tom: thonkytype pitch -6..6")
+        return 2
+    if action == "keyup":
+        if value is None:
+            print("informe: thonkytype keyup on|off")
+            return 2
+        action = "key_up"
 
     try:
         reply = send({"action": action, "value": value})
@@ -49,7 +60,10 @@ def main() -> int:
         print(f"erro: {reply.get('error')}")
         return 1
     estado = "ligado" if reply["enabled"] else "desligado"
-    print(f"{estado} · pacote {reply['pack']} · volume {reply['volume']}")
+    pitch = reply.get("pitch", 0)
+    pitch_txt = f"{pitch:+d}" if pitch else "0"
+    keyup_txt = "on" if reply.get("key_up", True) else "off"
+    print(f"{estado} · pacote {reply['pack']} · volume {reply['volume']}% · tom {pitch_txt} · soltura {keyup_txt}")
     if action == "status":
         print("teclados: " + (", ".join(reply["teclados"]) or "nenhum"))
     return 0

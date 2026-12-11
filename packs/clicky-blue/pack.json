@@ -1,6 +1,7 @@
 {
  "name": "Clicky Blue",
- "description": "Cherry MX Blue: sharp click on press, crisp release",
+ "category": "clicky",
+ "description": "Cherry MX Blue: clique agudo ao apertar e retorno bem marcado",
  "default": [
   {
    "down": "v0-down.wav",

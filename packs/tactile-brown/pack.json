@@ -1,6 +1,7 @@
 {
  "name": "Tactile Brown",
- "description": "Cherry MX Brown, studio-clean press and release",
+ "category": "tactile",
+ "description": "Cherry MX Brown: equilíbrio de estúdio entre aperto e soltura",
  "default": [
   {
    "down": "v0-down.wav",

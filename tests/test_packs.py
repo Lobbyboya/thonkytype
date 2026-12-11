@@ -11,7 +11,25 @@ ALL = list_packs()
 
 
 def test_expected_packs_present():
-    assert len([p for p in ALL if not p.startswith("_")]) == 11
+    assert len([p for p in ALL if not p.startswith("_")]) == 17
+
+
+def test_pack_infos_have_categories():
+    from thonkytype.packs import CATEGORY_LABELS, pack_infos
+    infos = pack_infos()
+    assert len(infos) == 17
+    for info in infos:
+        assert info["name"]
+        assert info["description"]
+        assert info["category"] in CATEGORY_LABELS and info["category"] != "all"
+
+
+def test_sound_pitch_shift_changes_length():
+    pack = Pack("creamy-thock")
+    snd = pack.sound_for(30, "down")
+    low = snd.pick(-4)
+    high = snd.pick(4)
+    assert len(low) > len(high)
 
 
 @pytest.mark.parametrize("name", ALL)

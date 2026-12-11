@@ -18,15 +18,19 @@ def test_corrupt_file_gives_defaults(tmp_path):
 
 def test_bad_values_are_fixed(tmp_path):
     path = tmp_path / "config.json"
-    path.write_text(json.dumps({"enabled": "sim", "pack": 3, "volume": 500}), encoding="utf-8")
-    assert config.load(path) == {**config.DEFAULTS, "volume": 100}
-    path.write_text(json.dumps({"volume": "alto"}), encoding="utf-8")
-    assert config.load(path)["volume"] == config.DEFAULTS["volume"]
+    path.write_text(json.dumps({
+        "enabled": "sim", "pack": 3, "volume": 500, "pitch": 99, "key_up": "talvez",
+    }), encoding="utf-8")
+    assert config.load(path) == {**config.DEFAULTS, "volume": 100, "pitch": config.PITCH_MAX}
+    path.write_text(json.dumps({"volume": "alto", "pitch": True}), encoding="utf-8")
+    loaded = config.load(path)
+    assert loaded["volume"] == config.DEFAULTS["volume"]
+    assert loaded["pitch"] == config.DEFAULTS["pitch"]
 
 
 def test_save_and_load_roundtrip(tmp_path):
     path = tmp_path / "sub" / "config.json"
-    cfg = {"enabled": False, "pack": "topre", "volume": 42}
+    cfg = {"enabled": False, "pack": "topre", "volume": 42, "pitch": -3, "key_up": False}
     config.save(cfg, path)
     assert config.load(path) == cfg
     assert not path.with_suffix(".tmp").exists()

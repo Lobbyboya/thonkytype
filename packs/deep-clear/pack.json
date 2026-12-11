@@ -1,6 +1,7 @@
 {
  "name": "Deep Clear",
- "description": "Cherry MX Clear, stiff tactile, deeper thock",
+ "category": "tactile",
+ "description": "Cherry MX Clear: tátil mais firme com grave encorpado",
  "default": [
   {
    "down": "v0-down.wav",

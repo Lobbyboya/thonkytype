@@ -68,6 +68,20 @@ def test_pack_switch(engine):
     assert config.load(engine.cfg_path)["pack"] == "topre"
 
 
+def test_pitch_and_key_up(engine):
+    engine.set_pitch(-10)
+    assert engine.cfg["pitch"] == config.PITCH_MIN
+    engine.set_pitch(3)
+    assert config.load(engine.cfg_path)["pitch"] == 3
+
+    engine.set_key_up(False)
+    before = engine._mixer.played
+    engine.on_key(KEY["A"], False)  # soltura desligada
+    assert engine._mixer.played == before
+    engine.on_key(KEY["A"], True)   # aperto continua tocando
+    assert engine._mixer.played == before + 1
+
+
 @pytest.mark.parametrize("bad", ["nao-existe", "_mouse", "../packs"])
 def test_invalid_pack_is_rejected(engine, bad):
     with pytest.raises(ValueError):

@@ -1,6 +1,7 @@
 {
  "name": "Smooth Linear",
- "description": "Keychron linear switches: smooth, even, rounded bottom-out",
+ "category": "linear",
+ "description": "Switches lineares Keychron: toque liso, uniforme e arredondado",
  "default": [
   {
    "down": "v0-down.wav",

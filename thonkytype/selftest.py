@@ -24,7 +24,7 @@ from .packs import Pack, list_packs
 def check_packs() -> str:
     names = list_packs()
     visible = [n for n in names if not n.startswith("_")]
-    if len(visible) < 10:
+    if len(visible) < 17:
         raise AssertionError(f"poucos pacotes no bundle: {names}")
     for name in names:
         pack = Pack(name)
@@ -202,6 +202,12 @@ def check_window(screenshot: Path) -> str:
         assert engine.cfg["pack"] == target, "pacote não trocou"
         assert win.tiles[target].property("selected") is True
         assert mixer.played > 0, "a prévia do pacote não tocou"
+        win.on_pitch(-2)
+        assert engine.cfg["pitch"] == -2, "tom não foi salvo"
+        win.on_key_up(False)
+        assert engine.cfg["key_up"] is False, "soltura de tecla não foi salva"
+        win.on_key_up(True)
+        win.on_pitch(0)
         saved = json.loads((Path(tmp) / "config.json").read_text(encoding="utf-8"))
         assert saved == engine.cfg, "config.json diferente do estado"
 

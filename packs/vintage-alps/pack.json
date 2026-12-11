@@ -1,6 +1,7 @@
 {
  "name": "Vintage Alps",
- "description": "1987 Apple keyboard, ALPS SKCM Orange: crunchy, dry, retro",
+ "category": "retro",
+ "description": "Apple 1987 com ALPS SKCM Orange: crocante, seco e nostálgico",
  "default": [
   {
    "down": "v0-down.wav",

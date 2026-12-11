@@ -1,6 +1,10 @@
 Sons de teclado mecânico para Linux, Windows e macOS.
 
-> **O Clack agora se chama Thonkytype.** Na primeira abertura, suas preferências e o "abrir ao entrar" do Clack passam sozinhos para o nome novo. No Windows, desinstale o Clack antigo pelo *Configurações › Apps* depois de instalar o Thonkytype. No Linux, rode `~/.local/share/clack/uninstall.sh` antes do `./install.sh` novo.
+### Novidades da versão 1.3.0
+- **6 novos pacotes de som (17 no total):** Creamy Thock, Silent Night, Marimba Zen, Raindrop, Bubble Pop e Retro 8-bit.
+- **Interface renovada (Linux GTK4 e Windows/macOS Qt):** layout mais compacto, filtros por categoria, busca rápida, badges coloridos e descrições em português.
+- **Mais controle de áudio:** ajuste de **tom do som** (de mais grave/thock a mais agudo) e opção de ligar/desligar o **som ao soltar a tecla**.
+- **Teste interativo:** botão **Ouvir** também no Linux e mini teclas `T H O N K Y ␣ ↵` que acendem enquanto você digita (mantendo 0% de CPU parado).
 
 ### Qual arquivo baixar
 

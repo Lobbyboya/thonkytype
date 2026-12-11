@@ -2,7 +2,7 @@
 
 Sons de teclado mecânico enquanto você digita, em qualquer programa. Funciona no **Linux**, no **Windows** e no **macOS**.
 
-Vem com 11 pacotes de som gravados de teclados de verdade: Cherry MX Blue, Brown e Clear, IBM Model M, Topre, Alps, máquina de escrever e outros.
+Vem com 17 pacotes de som — 11 gravados de teclados de verdade (Cherry MX Blue, Brown e Clear, IBM Model M, Topre, Alps, máquina de escrever e outros) + 6 novos pacotes sintetizados (Creamy Thock, Silent Night, Marimba Zen, Raindrop, Bubble Pop e Retro 8-bit).
 
 | Linux (GNOME) | Windows e macOS |
 |---|---|
@@ -61,10 +61,13 @@ sudo usermod -aG input $USER
 Também dá para controlar pelo terminal:
 
 ```sh
-thonkytype status          # estado, pacote, volume e teclados detectados
+thonkytype status          # estado, pacote, volume, tom e teclados detectados
 thonkytype volume 40       # 0 a 100
+thonkytype pitch -2        # tom de -6 (grave) a +6 (agudo)
+thonkytype keyup off       # liga ou desliga o som ao soltar a tecla
+thonkytype preview         # toca uma prévia do pacote atual
 thonkytype pack            # lista os pacotes
-thonkytype pack topre      # troca o pacote
+thonkytype pack creamy-thock # troca o pacote
 thonkytype on | off | toggle
 ```
 

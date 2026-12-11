@@ -1,6 +1,7 @@
 {
  "name": "Soft Tactile",
- "description": "Softer, deeper tactile board with clear release",
+ "category": "tactile",
+ "description": "Teclado tátil macio e grave com soltura clara e limpa",
  "default": [
   {
    "down": "v0-down.wav",

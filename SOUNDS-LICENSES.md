@@ -65,6 +65,15 @@ commercial product are used.
 - "Tippen - Leertaste drücken, Apple.wav" by BockelSound, https://freesound.org/people/BockelSound/sounds/489383/ — **CC BY 4.0**
   (spacebar). Attribution: by BockelSound (freesound.org), CC BY 4.0; one press/release sliced out, noise-reduced, level-matched.
 
+## Synthesized packs (`tools/generate_extra_packs.py`) — added 2026-12-11
+The following packs were generated procedurally with acoustic modeling in `tools/generate_extra_packs.py` and are dedicated to the public domain (**CC0 1.0**):
+- **Creamy Thock** (`packs/creamy-thock`): lubed PBT thocky linear keyboard synthesis.
+- **Silent Night** (`packs/silent-night`): dampened silent switch synthesis.
+- **Marimba Zen** (`packs/marimba-zen`): pentatonic wooden marimba bar synthesis.
+- **Raindrop** (`packs/raindrop`): Minnaert water-droplet synthesis.
+- **Bubble Pop** (`packs/bubble-pop`): soft elastic bubble-pop synthesis.
+- **Retro 8-bit** (`packs/retro-8bit`): low-bit chiptune key tick synthesis.
+
 ## Changes to earlier packs (2026-11-03)
 - Clicky Blue: the phone-recorded spacebar (UberBosser) was replaced with a lower-pitched copy of the Professor-Syntax MX Blue
   recording so the pack is one consistent, clean source. UberBosser's file is no longer used.

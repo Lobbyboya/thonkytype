@@ -5,7 +5,15 @@ import os
 import sys
 from pathlib import Path
 
-DEFAULTS = {"enabled": True, "pack": "tactile-brown", "volume": 60}
+DEFAULTS = {
+    "enabled": True,
+    "pack": "tactile-brown",
+    "volume": 60,
+    "pitch": 0,
+    "key_up": True,
+}
+PITCH_MIN = -6
+PITCH_MAX = 6
 
 
 def _config_dir(name: str) -> Path:
@@ -64,6 +72,14 @@ def load(path: Path | None = None) -> dict:
         cfg["volume"] = max(0, min(100, int(cfg["volume"])))
     except (TypeError, ValueError):
         cfg["volume"] = DEFAULTS["volume"]
+    try:
+        if isinstance(cfg["pitch"], bool):
+            raise TypeError
+        cfg["pitch"] = max(PITCH_MIN, min(PITCH_MAX, int(cfg["pitch"])))
+    except (TypeError, ValueError):
+        cfg["pitch"] = DEFAULTS["pitch"]
+    if not isinstance(cfg["key_up"], bool):
+        cfg["key_up"] = DEFAULTS["key_up"]
     return cfg
 
 

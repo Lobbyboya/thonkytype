@@ -1,6 +1,7 @@
 {
  "name": "Laptop",
- "description": "MacBook low-travel keys: quiet, flat, papery tap",
+ "category": "linear",
+ "description": "Teclas baixas de MacBook: toque leve, sequinho e discreto",
  "default": [
   {
    "down": "v0-down.wav",

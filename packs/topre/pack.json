@@ -1,6 +1,7 @@
 {
  "name": "Topre",
- "description": "HHKB with Topre domes: muted, rounded, cushioned thock",
+ "category": "tactile",
+ "description": "HHKB com cúpulas Topre: thock abafado, arredondado e macio",
  "default": [
   {
    "down": "v0-down.wav",

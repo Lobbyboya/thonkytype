@@ -1,6 +1,7 @@
 {
  "name": "Buckling Spring",
- "description": "IBM Model M buckling-spring keyboard, every key sampled",
+ "category": "clicky",
+ "description": "IBM Model M de mola clássica: cada tecla gravada individualmente",
  "default": [
   {
    "down": "k30-down.wav",

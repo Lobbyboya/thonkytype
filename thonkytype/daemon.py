@@ -27,15 +27,29 @@ class Daemon:
         self.cfg = config.load()
         self.mixer = Mixer()
         self.mixer.volume = self.cfg["volume"] / 100
+        visible = [p for p in list_packs() if not p.startswith("_")]
+        if self.cfg["pack"] not in visible:
+            self.cfg["pack"] = config.DEFAULTS["pack"] if config.DEFAULTS["pack"] in visible else visible[0]
         self.pack = Pack(self.cfg["pack"])
         self.keyboard = LinuxListener(self.on_key, on_change=log)
 
     def on_key(self, code: int, down: bool):
         if not self.cfg["enabled"]:
             return
+        if not down and not self.cfg.get("key_up", True):
+            return
         sound = self.pack.sound_for(code, "down" if down else "up")
         if sound:
-            self.mixer.play(sound.pick())
+            self.mixer.play(sound.pick(self.cfg.get("pitch", 0)))
+
+    def preview(self):
+        """Toca uma prévia do pacote atual (mesmo com o som desligado)."""
+        pitch = self.cfg.get("pitch", 0)
+        kinds = ("down", "up") if self.cfg.get("key_up", True) else ("down",)
+        for kind in kinds:
+            sound = self.pack.sound_for(30, kind)  # tecla A
+            if sound:
+                self.mixer.play(sound.pick(pitch))
 
     # --- controle (comando thonkytype) -----------------------------------------
     def on_control(self, server: socket.socket):
@@ -57,7 +71,7 @@ class Daemon:
             self.cfg["enabled"] = not self.cfg["enabled"]
         elif action == "pack":
             name = cmd["value"]
-            if name not in list_packs():
+            if name not in list_packs() or name.startswith("_"):
                 return {"ok": False, "error": f"pacote desconhecido: {name}"}
             self.pack = Pack(name)
             self.cfg["pack"] = name
@@ -65,6 +79,22 @@ class Daemon:
             vol = max(0, min(100, int(cmd["value"])))
             self.cfg["volume"] = vol
             self.mixer.volume = vol / 100
+        elif action == "pitch":
+            val = max(config.PITCH_MIN, min(config.PITCH_MAX, int(cmd["value"])))
+            self.cfg["pitch"] = val
+        elif action == "key_up":
+            raw = cmd["value"]
+            if isinstance(raw, bool):
+                self.cfg["key_up"] = raw
+            elif str(raw).lower() in ("1", "true", "on", "sim"):
+                self.cfg["key_up"] = True
+            elif str(raw).lower() in ("0", "false", "off", "nao", "não"):
+                self.cfg["key_up"] = False
+            else:
+                return {"ok": False, "error": f"valor inválido para key_up: {raw}"}
+        elif action == "preview":
+            self.preview()
+            return {"ok": True, **self.cfg, "teclados": self.keyboard.keyboards()}
         elif action != "status":
             return {"ok": False, "error": f"comando desconhecido: {action}"}
         if action != "status":

@@ -1,6 +1,7 @@
 {
  "name": "Box Jade",
- "description": "Kailh Box Jade: thick, loud click bar, sharp and snappy",
+ "category": "clicky",
+ "description": "Kailh Box Jade: barra de clique encorpada, forte e bem nítida",
  "default": [
   {
    "down": "v0-down.wav",

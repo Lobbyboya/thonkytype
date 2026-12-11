@@ -54,11 +54,14 @@ class Engine:
     def on_key(self, code: int, down: bool):
         if not self.cfg["enabled"] or self._mixer is None:
             return
+        if not down and not self.cfg.get("key_up", True):
+            return
         with self._lock:
             pack = self.pack
+            pitch = self.cfg.get("pitch", 0)
         sound = pack.sound_for(code, "down" if down else "up")
         if sound:
-            self._mixer.play(sound.pick())
+            self._mixer.play(sound.pick(pitch))
 
     def preview(self):
         """Toca um aperto e uma soltura do pacote atual (mesmo com o som desligado)."""
@@ -66,10 +69,13 @@ class Engine:
             return
         with self._lock:
             pack = self.pack
-        for kind in ("down", "up"):
+            pitch = self.cfg.get("pitch", 0)
+            play_up = self.cfg.get("key_up", True)
+        kinds = ("down", "up") if play_up else ("down",)
+        for kind in kinds:
             sound = pack.sound_for(30, kind)  # tecla A
             if sound:
-                self._mixer.play(sound.pick())
+                self._mixer.play(sound.pick(pitch))
 
     # --- ajustes -------------------------------------------------------------------
     def set_enabled(self, on: bool):
@@ -81,6 +87,17 @@ class Engine:
         self.cfg["volume"] = vol
         if self._mixer is not None:
             self._mixer.volume = vol / 100
+        self._save()
+
+    def set_pitch(self, pitch: int):
+        val = max(config.PITCH_MIN, min(config.PITCH_MAX, int(pitch)))
+        with self._lock:
+            self.cfg["pitch"] = val
+        self._save()
+
+    def set_key_up(self, on: bool):
+        with self._lock:
+            self.cfg["key_up"] = bool(on)
         self._save()
 
     def set_pack(self, name: str):

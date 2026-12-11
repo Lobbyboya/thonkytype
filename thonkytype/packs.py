@@ -11,6 +11,18 @@ RATE = 48000
 PACKS_DIR = Path(__file__).resolve().parent.parent / "packs"
 PITCH_VARIANTS = (0.97, 1.0, 1.03)
 
+# (slug, rótulo PT-BR, cor de destaque hex)
+CATEGORIES: tuple[tuple[str, str, str], ...] = (
+    ("all", "Todos", "#7c5cff"),
+    ("clicky", "Clicky", "#00c6ff"),
+    ("tactile", "Tátil", "#ffb84f"),
+    ("linear", "Linear", "#a78bfa"),
+    ("retro", "Retrô", "#ff6b9d"),
+    ("creative", "Criativo", "#3ce6a0"),
+)
+CATEGORY_LABELS: dict[str, str] = {slug: label for slug, label, _ in CATEGORIES}
+CATEGORY_COLORS: dict[str, str] = {slug: color for slug, _, color in CATEGORIES}
+
 
 def _load_wav(path: Path) -> np.ndarray:
     with wave.open(str(path)) as w:
@@ -35,11 +47,22 @@ class Sound:
     """Um som com cópias em tons levemente diferentes, para não soar repetitivo."""
 
     def __init__(self, samples: np.ndarray):
+        self._base = samples
         self.variants = [samples if p == 1.0 else _resample(samples, 1 / p)
                          for p in PITCH_VARIANTS]
+        self._pitch_cache: dict[int, list[np.ndarray]] = {0: self.variants}
 
-    def pick(self) -> np.ndarray:
-        return random.choice(self.variants)
+    def pick(self, pitch: int = 0) -> np.ndarray:
+        if pitch == 0:
+            return random.choice(self.variants)
+        variants = self._pitch_cache.get(pitch)
+        if variants is None:
+            factor = 2.0 ** (pitch / 12.0)
+            variants = [_resample(self._base, 1.0 / (p * factor)) for p in PITCH_VARIANTS]
+            if len(self._pitch_cache) > 5:
+                self._pitch_cache = {0: self.variants}
+            self._pitch_cache[pitch] = variants
+        return random.choice(variants)
 
 
 class Pack:
@@ -76,3 +99,26 @@ class Pack:
 
 def list_packs() -> list[str]:
     return sorted(p.parent.name for p in PACKS_DIR.glob("*/pack.json"))
+
+
+def pack_infos(packs_dir: Path = PACKS_DIR) -> list[dict[str, str]]:
+    """Metadados dos pacotes visíveis: slug, name, description e category."""
+    out: list[dict[str, str]] = []
+    for meta_path in sorted(packs_dir.glob("*/pack.json")):
+        slug = meta_path.parent.name
+        if slug.startswith("_"):
+            continue
+        try:
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            meta = {}
+        category = meta.get("category", "tactile")
+        if category not in CATEGORY_LABELS or category == "all":
+            category = "tactile"
+        out.append({
+            "slug": slug,
+            "name": meta.get("name", slug),
+            "description": meta.get("description", ""),
+            "category": category,
+        })
+    return out

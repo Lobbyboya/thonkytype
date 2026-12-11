@@ -1,6 +1,7 @@
 {
  "name": "Typewriter",
- "description": "Vintage manual typewriter: dry wooden tick and typebar return",
+ "category": "retro",
+ "description": "Máquina de escrever manual: estalo seco e retorno metálico",
  "default": [
   {
    "down": "v0-down.wav",
