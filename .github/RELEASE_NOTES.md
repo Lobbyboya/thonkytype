@@ -1,25 +1,25 @@
-Sons de teclado mecânico para Linux, Windows e macOS.
+Mechanical keyboard sounds for Linux, Windows and macOS.
 
-### Novidades da versão 1.3.1
-- **Economia real de bateria no Linux (PipeWire):** desativa o cliente JACK fantasma do PortAudio (`PIPEWIRE_NOJACK=1`), eliminando ~200+ acordadas/segundo da CPU enquanto o notebook está parado, além de reduzir threads ociosas do OpenBLAS.
-- **Mais segurança e estabilidade:** serviço systemd no Linux restrito a sockets Unix (`RestrictAddressFamilies=AF_UNIX` + `NoNewPrivileges=yes`), timeout no socket de controle do daemon para nunca travar com clientes parados e teto de versão nas dependências.
+### What's new in 1.3.1
+- **Real battery savings on Linux (PipeWire):** disables PortAudio's phantom JACK client (`PIPEWIRE_NOJACK=1`), which removes ~200+ CPU wakeups per second while the laptop is idle. It also reduces idle OpenBLAS threads.
+- **Better security and stability:** the Linux systemd service is restricted to Unix sockets (`RestrictAddressFamilies=AF_UNIX` + `NoNewPrivileges=yes`), the daemon's control socket has a timeout so stalled clients never block it, and dependencies have a maximum version.
 
-### Destaques da série 1.3
-- **6 novos pacotes de som (17 no total):** Creamy Thock, Silent Night, Marimba Zen, Raindrop, Bubble Pop e Retro 8-bit.
-- **Interface renovada (Linux GTK4 e Windows/macOS Qt):** layout compacto, filtros por categoria, busca rápida, badges coloridos e descrições em português.
-- **Mais controle de áudio:** ajuste de **tom do som** (de mais grave/thock a mais agudo), toggle de **som ao soltar a tecla** e mini teclas `T H O N K Y ␣ ↵` interativas no campo de teste.
+### Highlights of the 1.3 series
+- **6 new sound packs (17 in total):** Creamy Thock, Silent Night, Marimba Zen, Raindrop, Bubble Pop and Retro 8-bit.
+- **Redesigned interface (Linux GTK4 and Windows/macOS Qt):** compact layout, category filters, quick search, colored badges and descriptions in Portuguese.
+- **More audio control:** **pitch** adjustment (from lower/thock to higher), a toggle for the **key release sound** and interactive `T H O N K Y ␣ ↵` mini keys in the test area.
 
-### Qual arquivo baixar
+### Which file to download
 
-| Sistema | Arquivo |
+| System | File |
 |---|---|
-| Windows 10/11 | `…-windows-x64-setup.exe` (instalador) ou `…-windows-x64-portable.zip` |
-| macOS com chip Apple (M1 ou mais novo) | `…-macos-arm64.dmg` |
-| macOS com processador Intel | `…-macos-intel.dmg` |
-| Linux | `…-linux.tar.gz` (extraia e rode `./install.sh`) |
+| Windows 10/11 | `…-windows-x64-setup.exe` (installer) or `…-windows-x64-portable.zip` |
+| macOS with an Apple chip (M1 or newer) | `…-macos-arm64.dmg` |
+| macOS with an Intel processor | `…-macos-intel.dmg` |
+| Linux | `…-linux.tar.gz` (extract it and run `./install.sh`) |
 
-Os apps não têm assinatura digital paga:
-- **Windows:** se aparecer "O Windows protegeu o computador", clique em *Mais informações* e depois em *Executar assim mesmo*.
-- **macOS:** na primeira vez, clique no app com o botão direito e escolha *Abrir*. Depois, permita o Thonkytype em *Ajustes do Sistema › Privacidade e Segurança › Monitoramento de Entrada*.
+The apps have no paid digital signature:
+- **Windows:** if "Windows protected your PC" appears, click *More info*, then *Run anyway*.
+- **macOS:** the first time, right-click the app and choose *Open*. Then allow Thonkytype in *System Settings › Privacy & Security › Input Monitoring*.
 
-O passo a passo completo está no [README](https://github.com/Lobbyboya/thonkytype#readme).
+The full instructions are in the [README](https://github.com/Lobbyboya/thonkytype#readme).
