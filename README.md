@@ -1,3 +1,5 @@
+<img src="docs/banner.svg" width="100%" alt="Thonkytype: makes any keyboard sound mechanical. Windows, macOS and Linux.">
+
 # Thonkytype
 
 Thonkytype plays mechanical keyboard sounds while you type, in any program. It runs on **Linux**, **Windows** and **macOS**.
